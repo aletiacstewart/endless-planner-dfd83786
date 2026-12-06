@@ -82,7 +82,7 @@ export default function BrandedByHome() {
       <section className="px-6 pb-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 rounded-2xl p-12 text-primary-foreground md:flex-row md:items-center md:justify-between" style={{ background: "var(--gradient-brand)" }}>
           <div>
-            <h2 className="text-3xl">Ready to get Branded By?</h2>
+            <h2 className="text-3xl">Ready to start your planner?</h2>
             <p className="mt-2 opacity-90">Start with a planner today — the full platform is on its way.</p>
           </div>
           <Button asChild size="lg" variant="secondary" className="uppercase tracking-[0.15em]">
