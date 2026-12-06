@@ -129,6 +129,48 @@ function PlannerApp() {
   );
 }
 
+const STOREFRONT_PATHS = [
+  "/",
+  "/shop",
+  "/hub",
+  "/booth",
+  "/snap",
+  "/stash",
+  "/care",
+  "/signal",
+  "/guard",
+  "/packs",
+  "/subscribe",
+  "/unlock",
+  "/auth",
+  "/thank-you",
+  "/unsubscribe",
+  "/admin-planner",
+  "/admin/dashboard",
+];
+
+function isStorefrontPath(pathname: string) {
+  if (pathname === "/") return true;
+  if (pathname.startsWith("/planner/")) return true;
+  return STOREFRONT_PATHS.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
+  );
+}
+
+/**
+ * Storefront pages (home, shop, planner detail, hub, app pages) start at the top
+ * every time they open. The planner itself keeps its own scroll position.
+ */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (isStorefrontPath(pathname)) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  }, [pathname]);
+  return null;
+}
+
 const App = () => {
   useEffect(() => { purgeLegacyUnlockKeys(); initSync(); }, []);
   return (
@@ -139,6 +181,7 @@ const App = () => {
       <BuildStamp />
       <PaymentTestModeBanner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<BrandedByHome />} />
           <Route path="/shop" element={<Landing />} />
